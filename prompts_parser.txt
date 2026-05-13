@@ -1,0 +1,84 @@
+| Prompt Type                   | One-Line Explanation                                          |
+| ----------------------------- | ------------------------------------------------------------- |
+| `PromptTemplate`              | Creates dynamic prompts using variables like `{name}`.        |
+| `StringPromptTemplate`        | Base class for string-based prompt formatting.                |
+| `ChatPromptTemplate`          | Builds prompts for chat-based models using multiple messages. |
+| `MessagesPlaceholder`         | Inserts chat history dynamically into prompts.                |
+| `HumanMessagePromptTemplate`  | Creates prompts representing user messages.                   |
+| `AIMessagePromptTemplate`     | Creates prompts representing AI responses.                    |
+| `SystemMessagePromptTemplate` | Defines system-level instructions for the model.              |
+| `FewShotPromptTemplate`       | Adds example-based prompting to improve model responses.      |
+| `PipelinePromptTemplate`      | Combines multiple prompts into a prompt pipeline.             |
+| `ImagePromptTemplate`         | Used for multimodal/image-related prompt generation.          |
+ 
+
+output parser
+
+| Output Parser                    | One-Line Explanation                                  |
+
+| -------------------------------- | ----------------------------------------------------- |
+| `StrOutputParser`                | Returns the model output as plain text string.        |
+| `JsonOutputParser`               | Converts model output into JSON format.               |
+| `PydanticOutputParser`           | Parses output into validated Pydantic objects.        |
+| `StructuredOutputParser`         | Produces structured outputs using predefined schemas. |
+| `CommaSeparatedListOutputParser` | Converts comma-separated text into a Python list.     |
+| `NumberedListOutputParser`       | Extracts items from numbered lists.                   |
+| `MarkdownListOutputParser`       | Parses markdown bullet lists into Python lists.       |
+| `DatetimeOutputParser`           | Converts text into Python datetime objects.           |
+| `OutputFixingParser`             | Automatically fixes invalid or malformed outputs.     |
+| `RetryOutputParser`              | Retries the LLM call when output parsing fails.       |
+
+
+prompts - gives the rule and instruction to the llm to give the response
+parser - is used to format the response given by the llm
+
+In LangChain
+, a Chain is a way to connect multiple steps in a fixed workflow so that the output of one step becomes the input of the next.
+
+
+LLMChain → Sends a prompt to an LLM and gets a response.
+SequentialChain → Runs multiple chains one after another.
+SimpleSequentialChain → Passes output of one chain directly to the next.
+ConversationChain → Maintains chat history for conversational AI.
+RetrievalQA Chain → Retrieves documents and answers questions using them.
+Stuff Documents Chain → Combines all documents into one prompt and sends to LLM.
+MapReduce Chain → Splits documents, processes each, then combines results.
+Refine Chain → Improves answer step-by-step using multiple documents.
+Router Chain → Chooses which chain to use based on input type.
+Transform Chain → Applies custom Python transformation to inputs/outputs.
+API Chain → Calls external APIs and uses results in LLM response.
+SQL Chain → Converts natural language into SQL and queries databases.
+Conversational Retrieval Chain → Chatbot that combines memory + document retrieval.
+
+
+AgentExecutor → AI system that dynamically decides actions and uses tools it is environment that takes care of all things including the agent and tools
+old langchain method
+Zero-shot Agent → Chooses tools based only on description without examples.
+ReAct Agent → Thinks step-by-step (Reason + Act + Observe loop).
+Tool-using Agent → Uses external tools like APIs, search, calculators, or databases.
+new langchain method
+create_react_agent
+memory in langchain
+| Memory Type       | Stores                | Best For         |
+| ----------------- | --------------------- | ---------------- |
+| BufferMemory      | Full chat             | Small bots       |
+| WindowMemory      | Recent chats          | Medium chats     |
+| SummaryMemory     | Summaries             | Long chats       |
+| SummaryBuffer     | Recent + summary      | Smart assistants |
+| TokenBuffer       | Token-limited history | Token control    |
+| VectorStoreMemory | Semantic retrieval    | RAG systems      |
+| EntityMemory      | Important facts       | Personalized AI  |
+| CombinedMemory    | Multiple memories     | Complex apps     |
+
+
+LCEL (LangChain Expression Language) is a syntax/framework used to connect multiple LangChain components together into a pipeline, instead of relying on predefined chain classes.
+
+| Method      | Purpose           | Returns          |
+| ----------- | ----------------- | ---------------- |
+| `invoke()`  | Run once          | AIMessage/object |
+| `.content`  | Extract text      | string           |
+| `predict()` | Old simple method | string           |
+| `stream()`  | Stream output     | chunks           |
+| `batch()`   | Multiple inputs   | list             |
+| `ainvoke()` | Async invoke      | async result     |
+| `astream()` | Async streaming   | async chunks     |
